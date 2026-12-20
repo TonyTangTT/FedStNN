@@ -24,6 +24,40 @@ be aggregated separately with standard federated averaging. The result is a
 federated method that not only predicts the underlying function but also
 reproduces the noise band — even under non-IID client data.
 
+## Update (December 2026)
+
+We made a small correction to the implementation of the 1D and 2D function experiments.
+The corrected code, trained models, and results are in the [`Update`](Update) folder.
+
+**What changed.** In the `Hamcompute` function of the SNN, the layer indices of the adjoint
+variables were corrected:
+
+| Experiment | Original | Corrected |
+| --- | --- | --- |
+| 1D and 2D | `zMat[i]` | `zMat[Ntime-1-i]` |
+| 2D only | `yMat[Ntime-1]` | `yMat[Ntime-i]` |
+
+The FedStNN method itself does not change, and the global model still learns the target
+functions over the entire domain from non-IID noisy data. The numerical results are different
+from those in the paper: both the prediction errors and the spread of the predictions are
+smaller. The spread increases with the noise in the data, but on average it is smaller than
+the true noise level.
+
+**Files in `Update`**
+
+| File | Description |
+| --- | --- |
+| `FedSNN_1D_Function_new.ipynb` | Corrected 1D experiment with noise level 0.1. |
+| `FedSNN_1D_Function_sigma000.ipynb`, `FedSNN_1D_Function_sigma020.ipynb` | Additional 1D experiments with noise levels 0 and 0.2. |
+| `FedSNN_2d_Function_new.ipynb` | Corrected 2D experiment. |
+| `FedSNN_1D_Analysis.ipynb`, `FedSNN_2D_Analysis.ipynb` | Evaluation of the trained models and comparison with clients trained alone. |
+| `FedSNN_2D_Figures.ipynb` | Figures for the 2D experiment. |
+| `*.pth` | Trained global models. |
+| `*.npz` | Saved predictions used for the figures. |
+
+The original notebooks in the main folder are the ones used for the published paper and are
+kept for reference. The 2D image notebooks still use the original implementation.
+
 ## Repository structure
 
 | File | Description |
